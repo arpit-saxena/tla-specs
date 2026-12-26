@@ -1,0 +1,16 @@
+# TLC state storage and generated error traces
+states/
+*_TTrace_[0-9]*.tla
+*_TTrace_[0-9]*.bin
+
+# PlusCal translator backups
+*.old
+
+# TLAPS proof cache
+*.tlaps/
+
+# Toolbox run directories and metadata. Keep model .launch files.
+**/*.toolbox/*/
+**/*.toolbox/.project
+**/*.toolbox/*.log
+**/*.toolbox/*_SnapShot_*.launch
