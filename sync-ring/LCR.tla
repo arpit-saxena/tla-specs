@@ -68,4 +68,7 @@ NoLeaderBeforeLastRound == round < RingSize => \A i \in DOMAIN states :
 MaxUIDLeaderAfterLastRound == round >= RingSize => \A i \in DOMAIN states:
                                 i = MaxUidIdx <=> states[i].status = "leader"
 
+MaxUIDPropagation ==
+    round < RingSize => states[((MaxUidIdx + round - 1) % RingSize) + 1].send = RingSize
+
 ====================================================================================
