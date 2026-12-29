@@ -66,7 +66,6 @@ NoLeaderBeforeLastRound == round < RingSize => \A i \in DOMAIN states :
                                 states[i].status = "unknown"
 
 MaxUIDLeaderAfterLastRound == round >= RingSize => \A i \in DOMAIN states:
-                                /\ i = MaxUidIdx => states[i].status = "leader"
-                                /\ i # MaxUidIdx => states[i].status = "unknown"
+                                i = MaxUidIdx <=> states[i].status = "leader"
 
 ====================================================================================
