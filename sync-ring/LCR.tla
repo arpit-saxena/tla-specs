@@ -60,15 +60,13 @@ Spec == Init /\ [][Next]_<<UIDs, states, round>>
 
 (******************************** Invariants *****************************)
 
-MaxUidIdx == CHOOSE maxI \in DOMAIN states :
-                \A i \in DOMAIN states :
-                    states[maxI].uid >= states[i].uid
+MaxUidIdx == CHOOSE maxI \in DOMAIN states : states[maxI].uid = RingSize
 
 NoLeaderBeforeLastRound == round < RingSize => \A i \in DOMAIN states :
                                 states[i].status = "unknown"
 
 MaxUIDLeaderAfterLastRound == round >= RingSize => \A i \in DOMAIN states:
-                                \/ i = MaxUidIdx /\ states[i].status = "leader"
-                                \/ states[i].status = "unknown"
+                                /\ i = MaxUidIdx => states[i].status = "leader"
+                                /\ i # MaxUidIdx => states[i].status = "unknown"
 
 ====================================================================================
