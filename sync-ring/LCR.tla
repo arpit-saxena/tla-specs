@@ -1,10 +1,12 @@
-----------------------------MODULE LCR----------------------------------
+----------------------------------MODULE LCR---------------------------------------
 EXTENDS Naturals, TLC
 CONSTANT
     RingSize,
     MaxRounds
 
 VARIABLE UIDs, states, round
+
+ASSUME MaxRounds >= RingSize
 
 AllMsgs == (1..RingSize) \cup {0}
 
@@ -25,7 +27,7 @@ Init ==
 
 TypeOK == 
     /\ UIDs \in Permutations(1..RingSize)
-    /\ \forall i \in 1..RingSize : states[i] \in AllStates
+    /\ \forall i \in DOMAIN states : states[i] \in AllStates
     /\ round \in 0..MaxRounds
 
 msgFunc == [
@@ -54,4 +56,21 @@ Next ==
         /\ UNCHANGED states
 
 Spec == Init /\ [][Next]_<<UIDs, states, round>>
-=========================================================================
+------------------------------------------------------------------------------------
+
+(******************************** Invariants *****************************)
+
+MaxUidIdx == CHOOSE maxI \in DOMAIN states :
+                \A i \in DOMAIN states :
+                    states[maxI].uid >= states[i].uid
+
+NoLeaderBeforeLastRound == \/ round >= RingSize
+                           \/ \A i \in DOMAIN states : states[i].status = "unknown"
+
+MaxUIDLeaderAfterLastRound ==
+    \/ round < RingSize
+    \/ \A i \in DOMAIN states:
+        \/ i = MaxUidIdx /\ states[i].status = "leader"
+        \/ states[i].status = "unknown"
+
+====================================================================================
