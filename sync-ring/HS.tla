@@ -143,4 +143,7 @@ EventuallyLeaderElected ==
     <>[] \E i \in AllUIDs : /\ states[i].status = "leader"
                             /\ \A j \in AllUIDs : j # i => states[j].status = "unknown"
 
+LeaderHasMaxUID == \A i \in AllUIDs :
+    states[i].status = "leader" => states[i].uid = RingSize
+
 =================================================================
