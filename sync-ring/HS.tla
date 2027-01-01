@@ -130,4 +130,7 @@ AllMsgsInRoundHaveSameDirAndHopCount ==
     /\ Cardinality({msg.dir : msg \in AllMsgsOfRound(states)}) = 1
     /\ Cardinality({msg.hopCount : msg \in AllMsgsOfRound(states)}) = 1
 
+AllStatesHaveSamePhase ==
+    Cardinality({states[i].phase : i \in DOMAIN states}) = 1
+
 =================================================================
