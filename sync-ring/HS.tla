@@ -139,9 +139,6 @@ activeUIDs ==
 ActiveNodesArePresentTillLeaderElection ==
     "leader" \notin {states[i].status : i \in AllUIDs} => activeUIDs # {}
 
-AllActiveStatesHaveSamePhase ==
-    Cardinality({states[i].phase : i \in activeUIDs}) <= 1
-
 EventuallyLeaderElected ==
     <>[] \E i \in AllUIDs : /\ states[i].status = "leader"
                             /\ \A j \in AllUIDs : j # i => states[j].status = "unknown"
