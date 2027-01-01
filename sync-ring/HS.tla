@@ -72,8 +72,7 @@ transFunc == [
                    hopCount |-> 2 ^ (state.phase + 1),
                    dir |-> "out"]
               [] /\ prevMsg.dir = "in"
-                 /\ \/ prevMsg.uid # state.uid
-                    \/ nextMsg.uid # state.uid ->
+                 /\ prevMsg.uid # state.uid ->
                  prevMsg
               [] OTHER -> NullMsg,
         !.send_prev =
@@ -92,8 +91,7 @@ transFunc == [
                    hopCount |-> 2 ^ (state.phase + 1),
                    dir |-> "out"]
               [] /\ nextMsg.dir = "in"
-                 /\ \/ nextMsg.uid # state.uid
-                    \/ prevMsg.uid # state.uid ->
+                 /\ nextMsg.uid # state.uid ->
                  nextMsg
               [] OTHER -> NullMsg,
         !.status =
