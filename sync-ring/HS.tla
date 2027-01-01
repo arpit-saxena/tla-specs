@@ -40,8 +40,8 @@ Init ==
     /\ UIDs \in Permutations(1..RingSize)
     /\ states = [i \in AllUIDs |-> [
             uid |-> UIDs[i],
-            send_next |-> [uid |-> i, dir |-> "out", hopCount |-> 1],
-            send_prev |-> [uid |-> i, dir |-> "out", hopCount |-> 1],
+            send_next |-> [uid |-> UIDs[i], dir |-> "out", hopCount |-> 1],
+            send_prev |-> [uid |-> UIDs[i], dir |-> "out", hopCount |-> 1],
             status |-> "unknown",
             phase |-> 0
         ]]
