@@ -133,12 +133,6 @@ AllMsgsInRoundHaveSameDirAndHopCount ==
     /\ Cardinality({msg.dir : msg \in AllMsgsOfRound(states)}) <= 1
     /\ Cardinality({msg.hopCount : msg \in AllMsgsOfRound(states)}) <= 1
 
-activeUIDs ==
-    { i \in AllUIDs : states[i].send_prev # NullMsg \/ states[i].send_next # NullMsg }
-
-ActiveNodesArePresentTillLeaderElection ==
-    "leader" \notin {states[i].status : i \in AllUIDs} => activeUIDs # {}
-
 EventuallyLeaderElected ==
     <>[] \E i \in AllUIDs : /\ states[i].status = "leader"
                             /\ \A j \in AllUIDs : j # i => states[j].status = "unknown"
