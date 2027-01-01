@@ -1,6 +1,6 @@
 ----------------------------MODULE HS--------------------------------------
 
-EXTENDS Naturals, TLC
+EXTENDS Naturals, TLC, FiniteSets
 CONSTANT
     RingSize,
     MaxRounds
@@ -122,5 +122,14 @@ Next ==
         /\ UNCHANGED states
 
 Spec == Init /\ [][Next]_<<UIDs, states, round>>
+-----------------------------------------------------------------
+
+AllMsgsOfRound(s) ==
+    ({s[i].send_next : i \in AllUIDs} \cup
+    {s[i].send_prev : i \in AllUIDs}) \ {NullMsg}
+
+AllMsgsInRoundHaveSameDirAndHopCount ==
+    /\ Cardinality({msg.dir : msg \in AllMsgsOfRound(states)}) = 1
+    /\ Cardinality({msg.hopCount : msg \in AllMsgsOfRound(states)}) = 1
 
 =================================================================
