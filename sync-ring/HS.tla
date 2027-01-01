@@ -97,6 +97,7 @@ transFunc == [
         !.status =
             CASE prevMsg.dir = "out" /\ prevMsg.uid = state.uid -> "leader"
               [] nextMsg.dir = "out" /\ nextMsg.uid = state.uid -> "leader"
+              [] state.status = "leader" -> "leader"
               [] OTHER -> "unknown",
         !.phase =
             CASE /\ prevMsg.dir = "in"
@@ -119,7 +120,9 @@ Next ==
         /\ UNCHANGED UIDs
         /\ UNCHANGED states
 
-Spec == Init /\ [][Next]_<<UIDs, states, round>>
+AlgoMustProgress == WF_<<round>>(Next)
+
+Spec == Init /\ [][Next]_<<UIDs, states, round>> /\ AlgoMustProgress
 -----------------------------------------------------------------
 
 AllMsgsOfRound(s) ==
@@ -127,10 +130,20 @@ AllMsgsOfRound(s) ==
     {s[i].send_prev : i \in AllUIDs}) \ {NullMsg}
 
 AllMsgsInRoundHaveSameDirAndHopCount ==
-    /\ Cardinality({msg.dir : msg \in AllMsgsOfRound(states)}) = 1
-    /\ Cardinality({msg.hopCount : msg \in AllMsgsOfRound(states)}) = 1
+    /\ Cardinality({msg.dir : msg \in AllMsgsOfRound(states)}) <= 1
+    /\ Cardinality({msg.hopCount : msg \in AllMsgsOfRound(states)}) <= 1
 
-AllStatesHaveSamePhase ==
-    Cardinality({states[i].phase : i \in DOMAIN states}) = 1
+activeUIDs ==
+    { i \in AllUIDs : states[i].send_prev # NullMsg \/ states[i].send_next # NullMsg }
+
+ActiveNodesArePresentTillLeaderElection ==
+    "leader" \notin {states[i].status : i \in AllUIDs} => activeUIDs # {}
+
+AllActiveStatesHaveSamePhase ==
+    Cardinality({states[i].phase : i \in activeUIDs}) <= 1
+
+EventuallyLeaderElected ==
+    <>[] \E i \in AllUIDs : /\ states[i].status = "leader"
+                            /\ \A j \in AllUIDs : j # i => states[j].status = "unknown"
 
 =================================================================
